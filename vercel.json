@@ -1,0 +1,134 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": null,
+  "outputDirectory": "public",
+  "cleanUrls": true,
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.217direct.co.uk"
+        }
+      ],
+      "destination": "https://217direct.co.uk/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/wholesale/phone-accessories{/}?",
+      "destination": "/wholesale/",
+      "statusCode": 301
+    },
+    {
+      "source": "/wholesale/phone-accessories/cases-screen-protectors{/}?",
+      "destination": "/wholesale/",
+      "statusCode": 301
+    },
+    {
+      "source": "/wholesale/phone-accessories/chargers-cables{/}?",
+      "destination": "/wholesale/",
+      "statusCode": 301
+    },
+    {
+      "source": "/wholesale/phone-accessories/power-banks{/}?",
+      "destination": "/wholesale/",
+      "statusCode": 301
+    },
+    {
+      "source": "/wholesale/audio{/}?",
+      "destination": "/wholesale/",
+      "statusCode": 301
+    },
+    {
+      "source": "/wholesale/telecom-equipment{/}?",
+      "destination": "/wholesale/",
+      "statusCode": 301
+    },
+    {
+      "source": "/guides/phone-shop-accessories{/}?",
+      "destination": "/guides/buying-wholesale-smartphones/",
+      "statusCode": 301
+    },
+    {
+      "source": "/guides/starting-phone-accessories-business{/}?",
+      "destination": "/guides/",
+      "statusCode": 301
+    },
+    {
+      "source": "/guides/choosing-electronics-wholesaler{/}?",
+      "destination": "/guides/",
+      "statusCode": 301
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https://www.google-analytics.com https://*.google-analytics.com; font-src 'self'; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com; base-uri 'self'; object-src 'none'; frame-src https://www.google.com; frame-ancestors 'none'; form-action 'self'"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=()"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(images|fonts|brand)/:path*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/assets/js/lenis-1.3.17.min.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/404",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/thank-you",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    }
+  ]
+}

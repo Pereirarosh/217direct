@@ -1,0 +1,12 @@
+{
+  "name": "217direct",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build:assets": "esbuild src/site.css --minify --outfile=public/assets/site.min.css && esbuild src/site.js --minify --outfile=public/assets/js/site.min.js",
+    "build": "npm run build:assets && python3 src/build.py",
+    "start": "node tools/serve.mjs"
+  },
+  "devDependencies": {"esbuild": "0.28.2"}
+}

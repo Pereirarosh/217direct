@@ -1,0 +1,490 @@
+{
+  "trade-counter-hero": {
+    "source": "trade-form-counter",
+    "alt": "Hands exchange a cardboard parcel across a trade counter.",
+    "kind": "portrait",
+    "caption": true,
+    "desktop": {
+      "file": "trade-counter-hero-217-desktop.webp",
+      "width": 667,
+      "height": 1000,
+      "bytes": 83454
+    },
+    "mobile": {
+      "file": "trade-counter-hero-217-mobile.webp",
+      "width": 800,
+      "height": 1000,
+      "bytes": 94834
+    },
+    "interior_desktop": {
+      "file": "trade-counter-hub-desktop.webp",
+      "width": 720,
+      "height": 480,
+      "bytes": 37700
+    },
+    "interior_mobile": {
+      "file": "trade-counter-hub-mobile.webp",
+      "width": 432,
+      "height": 288,
+      "bytes": 17444
+    }
+  },
+  "buyer-check": {
+    "source": "about-team-buyer",
+    "alt": "A buyer inspects a handheld device at a work table.",
+    "kind": "landscape",
+    "caption": true,
+    "desktop": {
+      "file": "buyer-check-217-desktop.webp",
+      "width": 1000,
+      "height": 667,
+      "bytes": 82826
+    },
+    "desktop_small": {
+      "file": "buyer-check-217-760.webp",
+      "width": 760,
+      "height": 507,
+      "bytes": 55014
+    },
+    "mobile": {
+      "file": "buyer-check-217-mobile.webp",
+      "width": 1000,
+      "height": 750,
+      "bytes": 91718
+    }
+  },
+  "stock-shelves": {
+    "source": "home-benefits-stock-racks",
+    "alt": "Shelves of small cartons arranged in rows.",
+    "kind": "landscape",
+    "caption": true,
+    "desktop": {
+      "file": "stock-shelves-217-desktop.webp",
+      "width": 1500,
+      "height": 1000,
+      "bytes": 176388
+    },
+    "desktop_small": {
+      "file": "stock-shelves-217-760.webp",
+      "width": 760,
+      "height": 507,
+      "bytes": 80346
+    },
+    "mobile": {
+      "file": "stock-shelves-217-mobile.webp",
+      "width": 1000,
+      "height": 750,
+      "bytes": 126746
+    }
+  },
+  "warehouse": {
+    "source": "wholesale-hero-warehouse",
+    "alt": "Shelves and cartons in an illustrative electronics warehouse.",
+    "kind": "landscape",
+    "caption": true,
+    "desktop": {
+      "file": "warehouse-217-desktop.webp",
+      "width": 1200,
+      "height": 800,
+      "bytes": 163646
+    },
+    "desktop_small": {
+      "file": "warehouse-217-760.webp",
+      "width": 760,
+      "height": 507,
+      "bytes": 97540
+    },
+    "mobile": {
+      "file": "warehouse-217-mobile.webp",
+      "width": 1000,
+      "height": 750,
+      "bytes": 112384
+    }
+  },
+  "prepared-parcels": {
+    "source": "trade-benefits-parcels",
+    "alt": "Three plain cardboard cartons on a packing bench.",
+    "kind": "landscape",
+    "caption": false,
+    "desktop": {
+      "file": "prepared-parcels-217-desktop.webp",
+      "width": 1500,
+      "height": 1000,
+      "bytes": 188174
+    },
+    "desktop_small": {
+      "file": "prepared-parcels-217-760.webp",
+      "width": 760,
+      "height": 507,
+      "bytes": 85376
+    },
+    "mobile": {
+      "file": "prepared-parcels-217-mobile.webp",
+      "width": 1000,
+      "height": 750,
+      "bytes": 127966
+    }
+  },
+  "delivery-van": {
+    "source": "home-cta-delivery-van",
+    "alt": "A plain delivery van with its rear doors open and cartons inside.",
+    "kind": "landscape",
+    "caption": true,
+    "desktop": {
+      "file": "delivery-van-217-desktop.webp",
+      "width": 1200,
+      "height": 800,
+      "bytes": 138730
+    },
+    "desktop_small": {
+      "file": "delivery-van-217-760.webp",
+      "width": 760,
+      "height": 507,
+      "bytes": 77990
+    },
+    "mobile": {
+      "file": "delivery-van-217-mobile.webp",
+      "width": 1000,
+      "height": 750,
+      "bytes": 112544
+    }
+  },
+  "handover": {
+    "source": "home-benefits-trade-counter",
+    "alt": "Hands pass a cardboard carton over a trade counter.",
+    "kind": "landscape",
+    "caption": true,
+    "desktop": {
+      "file": "handover-217-desktop.webp",
+      "width": 1500,
+      "height": 1000,
+      "bytes": 104846
+    },
+    "desktop_small": {
+      "file": "handover-217-760.webp",
+      "width": 760,
+      "height": 507,
+      "bytes": 40306
+    },
+    "mobile": {
+      "file": "handover-217-mobile.webp",
+      "width": 1000,
+      "height": 750,
+      "bytes": 65680
+    }
+  },
+  "application": {
+    "source": "home-process-application",
+    "alt": "A buyer uses a laptop next to a carton at a counter.",
+    "kind": "square",
+    "caption": true,
+    "desktop": {
+      "file": "application-217-desktop.webp",
+      "width": 720,
+      "height": 720,
+      "bytes": 81436
+    },
+    "mobile": {
+      "file": "application-217-mobile.webp",
+      "width": 720,
+      "height": 720,
+      "bytes": 81436
+    }
+  },
+  "adviser": {
+    "source": "home-faq-adviser",
+    "alt": "An adviser at a desk beside a daylight window.",
+    "kind": "square",
+    "caption": true,
+    "desktop": {
+      "file": "adviser-217-desktop.webp",
+      "width": 1000,
+      "height": 1000,
+      "bytes": 123488
+    },
+    "desktop_small": {
+      "file": "adviser-217-760.webp",
+      "width": 760,
+      "height": 760,
+      "bytes": 80072
+    },
+    "mobile": {
+      "file": "adviser-217-mobile.webp",
+      "width": 720,
+      "height": 720,
+      "bytes": 72950
+    }
+  },
+  "west-london": {
+    "source": "areas-local-west-london",
+    "alt": "A worker checks parcels on a red-brick West London street.",
+    "kind": "landscape",
+    "caption": true,
+    "desktop": {
+      "file": "west-london-217-desktop.webp",
+      "width": 960,
+      "height": 640,
+      "bytes": 132240
+    },
+    "desktop_small": {
+      "file": "west-london-217-760.webp",
+      "width": 760,
+      "height": 507,
+      "bytes": 95042
+    },
+    "mobile": {
+      "file": "west-london-217-mobile.webp",
+      "width": 960,
+      "height": 720,
+      "bytes": 128354
+    }
+  },
+  "online-seller": {
+    "source": "home-audience-online",
+    "alt": "A seller folds packing material around an order at a work table.",
+    "kind": "landscape",
+    "caption": true,
+    "desktop": {
+      "file": "online-seller-217-desktop.webp",
+      "width": 960,
+      "height": 640,
+      "bytes": 110982
+    },
+    "desktop_small": {
+      "file": "online-seller-217-760.webp",
+      "width": 760,
+      "height": 507,
+      "bytes": 81912
+    },
+    "mobile": {
+      "file": "online-seller-217-mobile.webp",
+      "width": 960,
+      "height": 720,
+      "bytes": 118524
+    }
+  },
+  "business-buyer": {
+    "source": "offices-workflow-checklist",
+    "alt": "A buyer checks an order against a list beside a laptop.",
+    "kind": "landscape",
+    "caption": true,
+    "desktop": {
+      "file": "business-buyer-217-desktop.webp",
+      "width": 1500,
+      "height": 1000,
+      "bytes": 195294
+    },
+    "desktop_small": {
+      "file": "business-buyer-217-760.webp",
+      "width": 760,
+      "height": 507,
+      "bytes": 80820
+    },
+    "mobile": {
+      "file": "business-buyer-217-mobile.webp",
+      "width": 1000,
+      "height": 750,
+      "bytes": 113872
+    }
+  },
+  "smartphones": {
+    "source": "https://www.pexels.com/photo/comparative-display-of-two-modern-smartphones-34190305/",
+    "licence": "https://www.pexels.com/license/",
+    "alt": "Two modern smartphones with illuminated screens on a grey surface.",
+    "kind": "landscape",
+    "caption": false,
+    "desktop": {
+      "file": "smartphones-stock-desktop.webp",
+      "width": 1200,
+      "height": 800,
+      "bytes": 169904
+    },
+    "desktop_small": {
+      "file": "smartphones-stock-760.webp",
+      "width": 760,
+      "height": 507,
+      "bytes": 82982
+    },
+    "mobile": {
+      "file": "smartphones-stock-mobile.webp",
+      "width": 920,
+      "height": 690,
+      "bytes": 110434
+    }
+  },
+  "laptops": {
+    "source": "https://www.pexels.com/photo/laptop-and-a-notebook-on-a-desk-8092413/",
+    "licence": "https://www.pexels.com/license/",
+    "alt": "An open laptop beside a notebook on a white desk.",
+    "kind": "landscape",
+    "caption": false,
+    "desktop": {
+      "file": "laptops-stock-desktop.webp",
+      "width": 1200,
+      "height": 800,
+      "bytes": 14606
+    },
+    "desktop_small": {
+      "file": "laptops-stock-760.webp",
+      "width": 760,
+      "height": 507,
+      "bytes": 7936
+    },
+    "mobile": {
+      "file": "laptops-stock-mobile.webp",
+      "width": 920,
+      "height": 690,
+      "bytes": 11698
+    }
+  },
+  "tablets": {
+    "source": "https://www.pexels.com/photo/close-up-of-smart-phone-on-table-6372960/",
+    "licence": "https://www.pexels.com/license/",
+    "alt": "A white tablet on a small wooden stand.",
+    "kind": "landscape",
+    "caption": false,
+    "desktop": {
+      "file": "tablets-stock-desktop.webp",
+      "width": 1200,
+      "height": 800,
+      "bytes": 41238
+    },
+    "desktop_small": {
+      "file": "tablets-stock-760.webp",
+      "width": 760,
+      "height": 507,
+      "bytes": 23130
+    },
+    "mobile": {
+      "file": "tablets-stock-mobile.webp",
+      "width": 920,
+      "height": 690,
+      "bytes": 29852
+    }
+  },
+  "smart-watches": {
+    "source": "https://www.pexels.com/photo/modern-fitness-tracking-smartwatch-and-smartphone-32977239/",
+    "licence": "https://www.pexels.com/license/",
+    "alt": "A square smart watch with a pale blue strap beside a smartphone.",
+    "kind": "landscape",
+    "caption": false,
+    "desktop": {
+      "file": "smart-watches-stock-desktop.webp",
+      "width": 1200,
+      "height": 800,
+      "bytes": 172018
+    },
+    "desktop_small": {
+      "file": "smart-watches-stock-760.webp",
+      "width": 760,
+      "height": 507,
+      "bytes": 78190
+    },
+    "mobile": {
+      "file": "smart-watches-stock-mobile.webp",
+      "width": 920,
+      "height": 690,
+      "bytes": 97290
+    }
+  },
+  "gaming": {
+    "source": "https://www.pexels.com/photo/game-controllers-on-a-table-7871504/",
+    "licence": "https://www.pexels.com/license/",
+    "alt": "Blue and red gaming controllers on a white table.",
+    "kind": "landscape",
+    "caption": false,
+    "desktop": {
+      "file": "gaming-stock-desktop.webp",
+      "width": 1200,
+      "height": 800,
+      "bytes": 28076
+    },
+    "desktop_small": {
+      "file": "gaming-stock-760.webp",
+      "width": 760,
+      "height": 507,
+      "bytes": 15256
+    },
+    "mobile": {
+      "file": "gaming-stock-mobile.webp",
+      "width": 920,
+      "height": 690,
+      "bytes": 22138
+    }
+  },
+  "camera-drones": {
+    "source": "https://www.pexels.com/photo/grey-quadcopter-drone-724921/",
+    "licence": "https://www.pexels.com/license/",
+    "alt": "A grey camera drone flying against a softly blurred background.",
+    "kind": "landscape",
+    "caption": false,
+    "desktop": {
+      "file": "camera-drones-stock-desktop.webp",
+      "width": 1200,
+      "height": 800,
+      "bytes": 21216
+    },
+    "desktop_small": {
+      "file": "camera-drones-stock-760.webp",
+      "width": 760,
+      "height": 507,
+      "bytes": 11500
+    },
+    "mobile": {
+      "file": "camera-drones-stock-mobile.webp",
+      "width": 920,
+      "height": 690,
+      "bytes": 16406
+    }
+  },
+  "headphones": {
+    "source": "https://www.pexels.com/photo/black-headphones-on-the-table-8414344/",
+    "licence": "https://www.pexels.com/license/",
+    "alt": "Black over-ear headphones on a wooden table.",
+    "kind": "landscape",
+    "caption": false,
+    "desktop": {
+      "file": "headphones-stock-desktop.webp",
+      "width": 1200,
+      "height": 800,
+      "bytes": 32998
+    },
+    "desktop_small": {
+      "file": "headphones-stock-760.webp",
+      "width": 760,
+      "height": 507,
+      "bytes": 18064
+    },
+    "mobile": {
+      "file": "headphones-stock-mobile.webp",
+      "width": 920,
+      "height": 690,
+      "bytes": 23890
+    }
+  },
+  "portable-speaker": {
+    "source": "https://www.pexels.com/photo/controls-on-speaker-14017572/",
+    "licence": "https://www.pexels.com/license/",
+    "alt": "A compact black portable speaker with its top buttons in view.",
+    "kind": "landscape",
+    "caption": false,
+    "desktop": {
+      "file": "portable-speaker-stock-desktop.webp",
+      "width": 1200,
+      "height": 800,
+      "bytes": 20894
+    },
+    "desktop_small": {
+      "file": "portable-speaker-stock-760.webp",
+      "width": 760,
+      "height": 507,
+      "bytes": 12026
+    },
+    "mobile": {
+      "file": "portable-speaker-stock-mobile.webp",
+      "width": 920,
+      "height": 690,
+      "bytes": 16120
+    }
+  }
+}
