@@ -347,7 +347,7 @@ def enquiry_form(kind):
             f'<div class="fields">{content}</div><div class="consent-field"><input id="consent" name="consent" type="checkbox" value="yes" required aria-describedby="consent-error">'
             f'<label for="consent">I have read the <a href="{PRIVACY}">privacy policy</a> and understand how my details are used to respond.</label></div>'
             '<span class="field-error" id="consent-error" data-error-for="consent"></span>'
-            f'<div class="actions"><button class="button button--primary form-submit" type="submit">Send {"trade enquiry" if trade else "enquiry"}{BARS}</button></div>'
+            f'<div class="actions"><button class="button button--primary form-submit" type="submit"><span data-submit-label>Send {"trade enquiry" if trade else "enquiry"}</span>{BARS}</button></div>'
             '<p class="form-result result--error" role="alert" tabindex="-1" data-form-result hidden></p></form>')
 
 

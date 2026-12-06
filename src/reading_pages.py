@@ -141,6 +141,14 @@ def utility_content(page, labels):
             ('Browse wholesale ranges',WHOLESALE),('Contact 217 Direct',CONTACT,'secondary'))))
 
 
+def confirmation_content(page, labels):
+    return (f'<section id="enquiry-confirmation" class="confirmation shell" aria-labelledby="confirmation-title">'
+            f'<div class="confirmation-panel"><p class="confirmation-status">{icon("check",22)} {e(page.eyebrow)}</p>'
+            f'<h1 id="confirmation-title" tabindex="-1">{e(page.h1)}</h1>'
+            f'<p class="confirmation-message">{e(page.intro)}</p>'
+            f'{actions(*page.actions)}</div></section>')
+
+
 def reading_pages(Page):
     info=(
         (DELIVERY,'Delivery and returns','Wholesale Delivery and Returns | 217 Direct','Check what to agree for wholesale delivery, collection and returns with 217 Direct. Find the details to share about an order or delivery issue.','Agree *delivery and returns* before you buy','Find the details to confirm for delivery, collection and returns when you discuss a wholesale order.','WebPage'),
@@ -162,11 +170,11 @@ def reading_pages(Page):
     for slug,label,tag,_,_,intro in GUIDE_DATA:
         meta,desc,h1=guides[slug]
         yield Page(guide_url(slug),label,meta,desc,tag+' guide',h1,intro,(('Request a price list',PRICE),('View all guides',GUIDES,'secondary')),reading_content,'Article')
-    yield Page('/thank-you/','Thank you','Trade Enquiry Confirmation | 217 Direct',
-               'Return to the 217 Direct catalogue after a trade enquiry. Browse electronics categories or use our contact details if you need to add a buying question.',
-               'Trade enquiries','Thank you for getting in *touch*',
-               'If you need to add a model, quantity or buying requirement to your enquiry, call or email us with the relevant details.',
-               (('Browse wholesale ranges',WHOLESALE),('Contact 217 Direct',CONTACT,'secondary')),utility_content,noindex=True)
+    yield Page('/thank-you/','Thank you','Enquiry Sent | 217 Direct',
+               'Your enquiry has been sent to 217 Direct. We’ll respond using the contact details you provided. You can continue browsing our wholesale electronics ranges.',
+               'Enquiry sent','Thank you for your enquiry',
+               'Your enquiry has been sent to 217 Direct. We’ll respond using the contact details you provided.',
+               (('Browse wholesale ranges',WHOLESALE),('Back to home','/','secondary')),confirmation_content,noindex=True)
     yield Page('/404/','Page not found','Page Not Found | 217 Direct',
                'The page you were looking for could not be found. Browse the current 217 Direct wholesale electronics catalogue or get help with a trade enquiry and order.',
                'Page unavailable','Find your way back to the *catalogue*',

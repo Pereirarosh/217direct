@@ -4,6 +4,7 @@ const spendOptions = ['under-250', '250-999', '1000-4999', '5000-plus', 'unsure'
 const recipient = 'info@217direct.co.uk';
 const defaultSender = '217 Direct Website <website@217direct.co.uk>';
 const support = 'Please call or WhatsApp 07346 814352 to speak to us.';
+const confirmationUrl = '/thank-you/#enquiry-confirmation';
 
 function requestData(raw) {
   if (raw === null || typeof raw === 'undefined') return {};
@@ -53,7 +54,7 @@ function deliverStatus(req, res, code, result) {
     return res.status(code).end(JSON.stringify(result));
   }
   if (result.ok) {
-    res.setHeader('Location','/thank-you/');
+    res.setHeader('Location', confirmationUrl);
     return res.status(303).end();
   }
   const escape = text => String(text).replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
@@ -125,7 +126,7 @@ export default async function enquiry(req, res) {
       console.error('217 Direct enquiry provider returned a non-success status', response.status);
       return deliverStatus(req,res,502,{ok:false,message:'We couldn’t send your enquiry. '+support});
     }
-    return deliverStatus(req,res,200,{ok:true,message:'Thanks. Your enquiry has been sent.'});
+    return deliverStatus(req,res,200,{ok:true,redirectUrl:confirmationUrl,message:'Thanks. Your enquiry has been sent.'});
   } catch {
     return deliverStatus(req,res,502,{ok:false,message:'We couldn’t confirm that your enquiry was sent. '+support});
   }

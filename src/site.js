@@ -5,6 +5,7 @@ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const header = document.querySelector('.site-header');
 const mobileMenu = document.querySelector('.mobile-menu');
 const desktopMenu = document.querySelector('.nav-main details');
+const confirmationHeading = document.querySelector('#confirmation-title');
 let scroll = null;
 let navY = window.scrollY;
 function updateHeader() {
@@ -84,7 +85,7 @@ function syncScroll() {
     scroll.destroy();
     scroll = null;
   }
-  if (reducedMotion.matches) {
+  if (reducedMotion.matches || confirmationHeading) {
     header.classList.remove('is-away');
   } else if (typeof window.Lenis === 'function') {
     scroll = new window.Lenis({ duration: 1.15, autoRaf: true, smoothWheel: true, anchors: false, easing: t => 1 - Math.pow(1 - t, 4) });
@@ -93,6 +94,13 @@ function syncScroll() {
 syncScroll();
 playMotion();
 reducedMotion.addEventListener('change', syncScroll);
+if (confirmationHeading && location.hash === '#enquiry-confirmation') {
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) return;
+    window.scrollTo(0, 0);
+    confirmationHeading.focus({ preventScroll: true });
+  }, { once: true });
+}
 
 for (const picker of document.querySelectorAll('[data-category-preview]')) {
   const preview = picker.querySelector('.category-preview');
@@ -208,16 +216,27 @@ if (forms.length) {
 for (const form of forms) {
   const result = form.querySelector('[data-form-result]');
   const submit = form.querySelector('button[type="submit"]');
+  const submitLabel = submit.querySelector('[data-submit-label]');
+  const idleLabel = submitLabel?.textContent;
+  function setSending(sending) {
+    submit.disabled = sending;
+    if (submitLabel) submitLabel.textContent = sending ? 'Sending your enquiry…' : idleLabel;
+    form.setAttribute('aria-busy', String(sending));
+  }
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) setSending(false);
+  });
   const started = form.elements.namedItem('started');
   started.value = String(Date.now());
   const purpose = form.elements.namedItem('purpose');
   if (purpose && new URLSearchParams(location.search).get('intent') === 'price-list') purpose.value = 'price-list';
   form.addEventListener('submit', async event => {
     event.preventDefault();
+    if (submit.disabled) return;
     for (const field of form.querySelectorAll('[aria-invalid]')) field.removeAttribute('aria-invalid');
     for (const error of form.querySelectorAll('.field-error')) error.textContent = '';
     result.hidden = true;
-    submit.disabled = true;
+    setSending(true);
     try {
       const response = await fetch(form.action, {
         method: 'POST',
@@ -226,7 +245,7 @@ for (const form of forms) {
       });
       const report = await response.json();
       if (response.ok && report.ok) {
-        location.assign('/thank-you/');
+        location.assign(report.redirectUrl || '/thank-you/#enquiry-confirmation');
         return;
       }
       for (const [name, issue] of Object.entries(report.fields || {})) {
@@ -240,10 +259,9 @@ for (const form of forms) {
       result.textContent = report.message || 'We couldn’t send your enquiry. Please call 07346 814352.';
     } catch {
       result.textContent = 'We couldn’t confirm that your enquiry was sent. Please call 07346 814352.';
-    } finally {
-      result.hidden = false;
-      result.focus({ preventScroll: true });
-      submit.disabled = false;
     }
+    setSending(false);
+    result.hidden = false;
+    result.focus();
   });
 }
