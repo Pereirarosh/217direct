@@ -7,17 +7,6 @@
   "trailingSlash": true,
   "redirects": [
     {
-      "source": "/:path*",
-      "has": [
-        {
-          "type": "host",
-          "value": "www.217direct.co.uk"
-        }
-      ],
-      "destination": "https://217direct.co.uk/:path*",
-      "permanent": true
-    },
-    {
       "source": "/wholesale/phone-accessories{/}?",
       "destination": "/wholesale/",
       "statusCode": 301
