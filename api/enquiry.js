@@ -1,7 +1,9 @@
 const types = ["Repair shop","Shop or market trader","Online seller","Business or office","Other trade buyer"];
 const purposes = ['account', 'price-list', 'both'];
 const spendOptions = ['under-250', '250-999', '1000-4999', '5000-plus', 'unsure'];
-const support = 'Please call 07346 814352 or email info@217direct.co.uk if you need help.';
+const recipient = 'info@217direct.co.uk';
+const defaultSender = '217 Direct Website <website@217direct.co.uk>';
+const support = 'Please call or WhatsApp 07346 814352 to speak to us.';
 
 function requestData(raw) {
   if (raw === null || typeof raw === 'undefined') return {};
@@ -61,10 +63,10 @@ function deliverStatus(req, res, code, result) {
 }
 
 export default async function enquiry(req, res) {
-  const forward = process.env.ENQUIRY_FORWARD_URL;
-  const resendKey = process.env.RESEND_API_KEY;
-  const sender = process.env.RESEND_FROM;
-  const configured = Boolean(forward || (resendKey && sender));
+  const forward = process.env.ENQUIRY_FORWARD_URL?.trim();
+  const resendKey = process.env.RESEND_API_KEY?.trim();
+  const sender = process.env.RESEND_FROM?.trim() || defaultSender;
+  const configured = Boolean(forward || resendKey);
   if (req.method === 'GET') return deliverStatus(req, res, 200, { configured });
   if (req.method !== 'POST') {
     res.setHeader('Allow','GET, POST');
@@ -90,7 +92,7 @@ export default async function enquiry(req, res) {
     return deliverStatus(req,res,422,{ok:false,message:validated.issue || 'Check the highlighted fields and try again.',fields:validated.fields});
   }
   if (!configured) {
-    return deliverStatus(req,res,503,{ok:false,message:'The online form is in test mode. '+support});
+    return deliverStatus(req,res,503,{ok:false,message:'We can’t receive online enquiries right now. '+support});
   }
   try {
     let response;
@@ -111,7 +113,7 @@ export default async function enquiry(req, res) {
         method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+resendKey},
         body:JSON.stringify({
           from: sender,
-          to: ['info@217direct.co.uk'],
+          to: [recipient],
           reply_to: email,
           subject: kind === 'trade' ? 'New 217 Direct trade enquiry' : 'New 217 Direct contact enquiry',
           text,
@@ -119,9 +121,12 @@ export default async function enquiry(req, res) {
         signal:AbortSignal.timeout(8000),redirect:'error',
       });
     }
-    if (!response.ok) throw new Error('The receiving service rejected the enquiry');
-    return deliverStatus(req,res,200,{ok:true,message:'Your enquiry was submitted successfully.'});
+    if (!response.ok) {
+      console.error('217 Direct enquiry provider returned a non-success status', response.status);
+      return deliverStatus(req,res,502,{ok:false,message:'We couldn’t send your enquiry. '+support});
+    }
+    return deliverStatus(req,res,200,{ok:true,message:'Thanks. Your enquiry has been sent.'});
   } catch {
-    return deliverStatus(req,res,502,{ok:false,message:'The form could not confirm delivery of your enquiry. '+support});
+    return deliverStatus(req,res,502,{ok:false,message:'We couldn’t confirm that your enquiry was sent. '+support});
   }
 }

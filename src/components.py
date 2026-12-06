@@ -10,6 +10,8 @@ from structure import *
 ROOT = Path(__file__).resolve().parents[1]
 SITE = 'https://217direct.co.uk'
 ADDRESS = '350 Staines Road, Feltham, United Kingdom, TW14 8DA'
+COMPANY_NUMBER = '17420745'
+COMPANY_REGISTER = 'https://find-and-update.company-information.service.gov.uk/company/' + COMPANY_NUMBER
 PHONE = '07346 814352'
 TEL = 'tel:+447346814352'
 SCHEMA_TEL = '+44 7346 814352'
@@ -186,7 +188,7 @@ def footer(current):
     return (f'<footer class="site-footer dark"><div class="shell"><div class="footer-grid">'
             f'<div class="footer-brand">{logo()}<p>Wholesale electronics enquiries from Feltham, West London.</p>'
             f'<address class="footer-contact">{e(ADDRESS)}<br><a href="{TEL}">{PHONE}</a><br><a href="{MAILTO}">{EMAIL}</a></address>'
-            f'<p class="small">Trade scenes are illustrative. Company and VAT details are available on request.</p></div>'
+            f'<p class="small">Registered in England and Wales · <a href="{COMPANY_REGISTER}">Company no. {COMPANY_NUMBER}</a></p></div>'
             f'{"".join(lists)}</div><div class="wordmark" data-motion aria-hidden="true"><span>217 Direct.</span></div>'
             f'<div class="footer-row"><span>© 217 Direct Ltd · UK private limited company</span><div class="footer-links">'
             '<a href="/cookie-policy/#cookie-settings" data-cookie="manage">Cookie settings</a><a href="#top">Back to top ↑</a>'
@@ -307,14 +309,14 @@ def map_card():
             f'{textlink("Get directions", DIRECTIONS)}</div></div>')
 
 
-def field(name,label,kind='text',required=True,options=(),full=False,attrs=''):
+def field(name,label,kind='text',required=True,options=(),full=False,attrs='',choice_label=''):
     label = e(label)
     req = ' required' if required else ''
     wide = ' field--full' if full else ''
     props = f'id="{name}" name="{name}" aria-describedby="{name}-error"{req}'
     if options:
         values = ''.join(f'<option value="{e(value)}">{e(text)}</option>' for value,text in options)
-        input_html = f'<select {props}><option value="">Choose an option</option>{values}</select>'
+        input_html = f'<select {props}><option value="">{e(choice_label)}</option>{values}</select>'
     elif kind == 'textarea':
         input_html = f'<textarea {props} {attrs}></textarea>'
     else:
@@ -328,19 +330,19 @@ def enquiry_form(kind):
     if trade:
         content += field('business','Business name',attrs='autocomplete="organization" minlength="2" maxlength="140"')
         types = ('Repair shop','Shop or market trader','Online seller','Business or office','Other trade buyer')
-        content += field('type','Business type',options=tuple((t,t) for t in types))
-        content += field('purpose','Enquiry type',options=(('account','Apply for a trade account'),('price-list','Request a price list'),('both','Account and price list')))
+        content += field('type','Business type',options=tuple((t,t) for t in types),choice_label='Select your business type')
+        content += field('purpose','What do you need?',options=(('account','Apply for a trade account'),('price-list','Request a price list'),('both','Account and price list')),choice_label='Select an enquiry type')
     content += field('email','Email address','email',attrs='autocomplete="email" maxlength="254"')
     content += field('phone','Telephone number' + ('' if trade else ' (optional)'),'tel',required=trade,attrs='autocomplete="tel" minlength="7" maxlength="35"')
     if trade:
         content += field('postcode','Business postcode',attrs='autocomplete="postal-code" maxlength="12"')
-        content += field('spend','Estimated monthly spend (optional)',required=False,options=(('under-250','Under £250'),('250-999','£250 to £999'),('1000-4999','£1,000 to £4,999'),('5000-plus','£5,000 or more'),('unsure','Still deciding')))
+        content += field('spend','Estimated monthly spend (optional)',required=False,options=(('under-250','Under £250'),('250-999','£250 to £999'),('1000-4999','£1,000 to £4,999'),('5000-plus','£5,000 or more'),('unsure','Still deciding')),choice_label='Prefer not to say')
     content += field('message','What would you like to buy?' if trade else 'How can we help?', 'textarea', full=True,attrs='minlength="10" maxlength="3000"')
-    return (f'<form class="form-card" method="post" action="/api/enquiry" data-enquiry><input type="hidden" name="kind" value="{kind}">'
+    return (f'<form class="form-card" method="post" action="/api/enquiry/" data-enquiry><input type="hidden" name="kind" value="{kind}">'
             '<input type="hidden" name="started"><div class="honeypot" aria-hidden="true"><label for="website">Leave this field empty</label>'
             '<input id="website" name="website" tabindex="-1" autocomplete="off"></div>'
-            f'<p class="form-notice" data-test-mode hidden>Online form is in test mode. '
-            f'For an enquiry, call <a href="{TEL}">{PHONE}</a> or <a href="{MAILTO}">email us</a>.</p>'
+            f'<p class="form-notice" role="status" data-form-unavailable hidden>We can’t receive online enquiries right now. '
+            f'Call <a href="{TEL}">{PHONE}</a> or <a href="{WHATSAPP}">message us on WhatsApp</a>.</p>'
             '<p class="small">Fields are required unless marked optional.</p>'
             f'<div class="fields">{content}</div><div class="consent-field"><input id="consent" name="consent" type="checkbox" value="yes" required aria-describedby="consent-error">'
             f'<label for="consent">I have read the <a href="{PRIVACY}">privacy policy</a> and understand how my details are used to respond.</label></div>'

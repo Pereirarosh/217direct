@@ -195,15 +195,15 @@ dialog.addEventListener('close', () => {
 
 const forms = [...document.querySelectorAll('[data-enquiry]')];
 if (forms.length) {
-  fetch('/api/enquiry', { headers: { Accept: 'application/json' }, cache: 'no-store' })
+  fetch(forms[0].action, { headers: { Accept: 'application/json' }, cache: 'no-store' })
     .then(response => response.ok ? response.json() : null)
     .then(settings => {
       for (const form of forms) {
-        const notice = form.querySelector('[data-test-mode]');
+        const notice = form.querySelector('[data-form-unavailable]');
         notice.hidden = settings?.configured !== false;
       }
     })
-    .catch(() => { /* The form still posts natively if the status check fails. */ });
+    .catch(() => { /* A failed status check doesn't prevent submitting the form. */ });
 }
 for (const form of forms) {
   const result = form.querySelector('[data-form-result]');
@@ -237,9 +237,9 @@ for (const form of forms) {
           detail.textContent = issue;
         }
       }
-      result.textContent = report.message || 'The enquiry could not be sent. Please call or email us.';
+      result.textContent = report.message || 'We couldn’t send your enquiry. Please call 07346 814352.';
     } catch {
-      result.textContent = 'The enquiry could not be sent. Please call or email us.';
+      result.textContent = 'We couldn’t confirm that your enquiry was sent. Please call 07346 814352.';
     } finally {
       result.hidden = false;
       result.focus({ preventScroll: true });

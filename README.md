@@ -14,10 +14,10 @@ Page rendering lives in `src/`, with category and Home copy in `content/`. The i
 
 The existing enquiry function supports one of these delivery options.
 
-- Set the server-only `RESEND_API_KEY` and `RESEND_FROM` to the API key and an address on the verified sender domain. The recipient is `info@217direct.co.uk`.
+- Set the server-only `RESEND_API_KEY` for the Production environment on the Vercel project serving the custom domain. Verify `217direct.co.uk` in the Resend account that issued the key. The default sender is `217 Direct Website <website@217direct.co.uk>` and enquiries go to `info@217direct.co.uk`. Use the optional `RESEND_FROM` only to select a different address on a domain verified in that account.
 - Set the server-only `ENQUIRY_FORWARD_URL` to an HTTPS form processing endpoint configured to forward enquiries to the business mailbox.
 
-When neither route is configured, the website gives visitors the phone and email alternatives. The function does not store enquiries. Verify delivery to the business inbox after setting a transport. Keep credentials in Vercel project environment variables.
+Redeploy after changing environment variables. A GET request to `/api/enquiry/` reports whether a transport is configured. When no transport is configured, the website directs visitors to phone and WhatsApp. The function does not store enquiries. Verify receipt in the business inbox after configuring delivery. Keep credentials in Vercel project environment variables.
 
 ## Launch information
 

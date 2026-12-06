@@ -101,7 +101,7 @@ DETAILS = {
         'faqs':(
             ('What details should I include for a console?', 'Name the platform, generation and edition. Include storage capacity and whether you need a disc drive.'),
             ('Can I order controllers separately?', 'Ask for controller options separately or alongside consoles. Include compatible platforms and whether you need wired or wireless controllers.'),
-            ('Can I request console or battery documentation?', 'Console and battery information is available on request. Include the model and the documentation you need when you enquire.'),
+            ('Can I request console or battery documentation?', 'Include the model and the document you need so we can check what can be supplied.'),
             ('What condition and warranty apply to gaming devices?',CONDITION)),
     },
     'camera-drones': {
@@ -112,7 +112,7 @@ DETAILS = {
         'examples':(
             ('Camera requirements','State the image or video features that matter for the intended use.'),
             ('Model and kit contents','Specify the drone model, controller and any included items you need to check.'),
-            ('Product information','Drone and battery information is available on request. Ask about the specific model in your enquiry.')),
+            ('Product information','Include the exact drone model and the battery details or documents you need.')),
         'matrix':(
             ('Retail buyers','Compare model and kit differences so you can decide which options fit your range.'),
             ('Online sellers','Ask for precise model identifiers and included items for your listings.'),
@@ -120,7 +120,7 @@ DETAILS = {
             ('Document requirements','Include relevant product or battery documentation needs in your buying list.')),
         'faqs':(
             ('Can I ask what comes with a camera drone?', 'Yes. Name the model and ask which controller and other items are included with the offered kit.'),
-            ('Can I request drone and battery information?', 'Drone and battery information is available on request. Share the model or model family and the document or detail you need.'),
+            ('Can I request drone and battery information?', 'Share the model or model family and the document or detail you need so we can check.'),
             ('How can I compare two camera drone models?', 'Put each model on its own line. List the features and included items that matter so you can review the differences alongside trade prices.'),
             ('How do I check drone condition and warranty?',CONDITION)),
     },

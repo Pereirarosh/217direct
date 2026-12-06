@@ -30,7 +30,8 @@ SECTIONS = {
             'Our hosting provider may process technical information, such as IP addresses and request logs, to deliver and maintain the website. Optional analytics depends on your cookie choice where configured.')),
         ('use','How information is used',(
             'We use enquiry details to respond, discuss an order or trade account and keep a record of the conversation. Where applicable, we use information to take requested steps before a contract, fulfil an order or manage our business relationship.',
-            'We may use hosting, communications and form delivery providers to handle your enquiry. We keep enquiry details for as long as reasonably needed for the relevant purpose and applicable record-keeping obligations. Ask us about retention for your enquiry.')),
+            'Vercel hosts the website. When we use Resend to deliver form submissions, Resend processes the information you enter so we can receive and respond to your enquiry.',
+            'We keep enquiry details for as long as reasonably needed to handle the enquiry and meet applicable record-keeping obligations. Contact us if you want to ask about a specific enquiry.')),
         ('rights','Your rights and contact options',(
             'Depending on the circumstances, you may ask to access, correct, erase, restrict or receive a copy of personal information, or object to some uses. Email info@217direct.co.uk to make a request.',
             'You can raise a concern with the Information Commissioner’s Office. Use the Cookie policy to manage optional analytics.')),
@@ -52,7 +53,7 @@ SECTIONS = {
             'A price-list request, contact enquiry or trade account application starts a discussion. Agree the product, quantity, price, payment terms and fulfilment arrangements before you proceed with an order.',
             'Ask for any documentation, warranty or return terms you need to review. Confirm those details against the specific products and terms you agree.')),
         ('company','Company information',(
-            '217 Direct Ltd is a UK private limited company based at 350 Staines Road, Feltham, United Kingdom, TW14 8DA. Company registration and VAT details are available on request.',
+            f'217 Direct Ltd is registered in England and Wales under company number {COMPANY_NUMBER}. The registered office is {ADDRESS}.',
             'Contact info@217direct.co.uk for questions about this website or the terms for an enquiry.')),
     ),
     ACCESS: (
@@ -94,7 +95,7 @@ GUIDE_SECTIONS = {
             'Put controllers on their own line. Include the platform, supported model and connection format you need to check.',
             'If you request consoles and controllers together, include the quantity you need for each so you can compare prices on the same basis.')),
         ('order','Confirm the kit and order terms',(
-            'Ask what is included, the storage capacity and which product reference applies. Console and battery information is available on request.',
+            'Check what is included, the storage capacity and the product reference. Ask which console or battery documents can be supplied for the model you are buying.',
             'Before you agree to buy, confirm condition, warranty and availability for each item on your list.')),
     ),
 }

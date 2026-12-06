@@ -92,6 +92,8 @@ def schema(page, labels):
               'description':page.description,'inLanguage':'en-GB','isPartOf':{'@id':site_id},'publisher':{'@id':org_id}}
     graph = [entity,{'@type':'WebSite','@id':site_id,'url':SITE+'/','name':'217 Direct','inLanguage':'en-GB','publisher':{'@id':org_id}},
              {'@type':'Organization','@id':org_id,'name':'217 Direct Ltd','url':SITE+'/','email':EMAIL,'telephone':SCHEMA_TEL,
+              'identifier':{'@type':'PropertyValue','propertyID':'Companies House','value':COMPANY_NUMBER},
+              'sameAs':[COMPANY_REGISTER],
               'logo':SITE+'/assets/brand/icon-512.png','image':SITE+OG_IMAGE,'address':address}]
     if page.url in ('/',AREAS,CONTACT,ABOUT):
         graph.append({'@type':'LocalBusiness','@id':SITE+'/#feltham','name':'217 Direct Ltd','url':SITE+'/',

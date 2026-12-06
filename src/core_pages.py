@@ -132,13 +132,14 @@ def about_content(page, labels):
         ('Compare like for like','Clarify models, variants and included items before comparing terms.'),
         ('Agree the terms','Discuss price, condition, warranty and payment against the order.'),
         ('Agree how to receive it','Confirm delivery or collection arrangements for the agreed order.'))
-    company=(f'<dl><div><dt>Legal name</dt><dd>217 Direct Ltd</dd></div><div><dt>Director</dt><dd>Reuben Rosh Pereira</dd></div>'
-             f'<div><dt>Listed business address</dt><dd>{e(ADDRESS)}</dd></div><div><dt>Company number and VAT status</dt><dd>Confirmed on request</dd></div></dl>')
+    company=(f'<dl><div><dt>Legal name</dt><dd>217 Direct Ltd</dd></div>'
+             f'<div><dt>Registered office</dt><dd>{e(ADDRESS)}</dd></div>'
+             f'<div><dt>Company number</dt><dd><a href="{COMPANY_REGISTER}">{COMPANY_NUMBER}</a></dd></div></dl>')
     return ''.join((
         art_hero(page,labels,pattern='grid'),
         split_section('About the business','Our *story*',
-                      '217 Direct Ltd is a UK private limited company based in Feltham, West London. Its trade enquiry route covers electronics for independent retailers, online sellers, repair shops and business buyers.',
-                      'warehouse',points=(('Illustrative imagery','Trade scenes on this website illustrate the buying process and do not depict confirmed 217 Direct premises, staff or customers.'),),
+                      '217 Direct Ltd is a wholesale electronics business registered in Feltham, West London. We take enquiries from independent retailers, online sellers, repair shops and businesses buying equipment for their teams.',
+                      'warehouse',points=(('Product and trade photography','The photographs illustrate the types of electronics and trade enquiries covered on this website.'),),
                       link=('Browse the wholesale catalogue',WHOLESALE)),
         f'<section class="section"><div class="shell">{heading_row("Our purpose","Buy with clearer *product details*","Start with the models and requirements that matter to your business, then compare the details before you proceed.")}<div class="cards cards--2">'
         '<article class="card card--tint"><h3>What we do</h3><p>We take trade enquiries for smartphones, laptops, tablets, smart watches, gaming devices, camera drones, headphones and other electronics.</p></article>'
