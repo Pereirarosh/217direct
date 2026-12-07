@@ -1,8 +1,8 @@
+import { copyRecipient, defaultSender, recipient } from '../src/email-routing.js';
+
 const types = ["Repair shop","Shop or market trader","Online seller","Business or office","Other trade buyer"];
 const purposes = ['account', 'price-list', 'both'];
 const spendOptions = ['under-250', '250-999', '1000-4999', '5000-plus', 'unsure'];
-const recipient = 'info@217direct.co.uk';
-const defaultSender = '217 Direct Website <website@217direct.co.uk>';
 const support = 'Please call or WhatsApp 07346 814352 to speak to us.';
 const confirmationUrl = '/thank-you/#enquiry-confirmation';
 
@@ -107,6 +107,7 @@ export default async function enquiry(req, res) {
       });
     } else {
       const {kind, email} = validated.enquiry;
+      const copyAddress = copyRecipient();
       const text = Object.entries(validated.enquiry)
         .filter(([, value]) => value)
         .map(([key,value]) => key[0].toUpperCase()+key.slice(1)+': '+value).join('\n');
@@ -115,6 +116,7 @@ export default async function enquiry(req, res) {
         body:JSON.stringify({
           from: sender,
           to: [recipient],
+          ...(copyAddress ? {cc: [copyAddress]} : {}),
           reply_to: email,
           subject: kind === 'trade' ? 'New 217 Direct trade enquiry' : 'New 217 Direct contact enquiry',
           text,

@@ -5,6 +5,7 @@ import { createGzip } from 'node:zlib';
 import { extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import enquiry from '../api/enquiry.js';
+import resendInbound from '../api/resend-inbound.js';
 
 const base = process.env.SITE_OUTPUT ? resolve(process.env.SITE_OUTPUT) + '/' : fileURLToPath(new URL('../public/',import.meta.url));
 const config = JSON.parse(readFileSync(process.env.SITE_CONFIG || new URL('../vercel.json',import.meta.url),'utf8'));
@@ -21,6 +22,7 @@ createServer(async (req,res) => {
     if (new RegExp(`^${pattern}$`).test(path)) for (const {key,value} of rule.headers) res.setHeader(key,value);
   }
   res.status = code => { res.statusCode=code; return res; };
+  if (/^\/api\/resend-inbound\/?$/.test(path)) return resendInbound(req,res);
   if (/^\/api\/enquiry\/?$/.test(path)) {
     const chunks = [];
     let bytes = 0;
